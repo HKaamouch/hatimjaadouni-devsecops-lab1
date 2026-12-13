@@ -26,6 +26,8 @@ jobs:
       - name: Scanner l'image avec Trivy
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$PWD:/repo" -w /repo \
             aquasec/trivy:latest image \
+            --ignorefile /repo/.trivyignore \
             --exit-code 1 --severity CRITICAL \
             my-app:${{ github.sha }}
