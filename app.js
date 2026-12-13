@@ -6,3 +6,4 @@ http.createServer((req, res) => {
 }).listen(3000);
 
 console.log('Serveur démarré, clé chargée : ' + (config.awsAccessKeyId ? 'oui' : 'non'));
+// test branch protection
